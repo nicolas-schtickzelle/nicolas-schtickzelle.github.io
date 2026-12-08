@@ -16,6 +16,8 @@ import os
 import urllib.parse
 import urllib.request
 
+from openalex import get_works
+
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV = os.path.join(HERE, "data", "publications.csv")
 OUT = os.path.join(HERE, "data", "bibliometry.json")
@@ -27,13 +29,12 @@ def citations(ids):
     counts = {}
     for i in range(0, len(ids), 50):
         chunk = ids[i:i + 50]
-        qs = urllib.parse.urlencode({
+        page = get_works({
             "filter": "openalex:" + "|".join(chunk),
-            "per-page": 50, "select": "id,cited_by_count", "mailto": MAILTO,
+            "per-page": 50, "select": "id,cited_by_count",
         })
-        with urllib.request.urlopen(f"{API}?{qs}", timeout=60) as r:
-            for w in json.load(r)["results"]:
-                counts[w["id"].rsplit("/", 1)[-1]] = w["cited_by_count"]
+        for w in page["results"]:
+            counts[w["id"].rsplit("/", 1)[-1]] = w["cited_by_count"]
     return counts
 
 

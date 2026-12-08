@@ -20,6 +20,8 @@ import re
 import urllib.parse
 import urllib.request
 
+from openalex import get_works
+
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV = os.path.join(HERE, "data", "publications.csv")
 AUTHOR_ID = "A5010883702"
@@ -48,13 +50,11 @@ def short_authors(w):
 def fetch(since):
     works, cursor = [], "*"
     while cursor:
-        qs = urllib.parse.urlencode({
+        page = get_works({
             "filter": f"author.id:{AUTHOR_ID},from_publication_date:{since}-01-01",
-            "per-page": 200, "cursor": cursor, "mailto": MAILTO,
+            "per-page": 200, "cursor": cursor,
             "select": "id,doi,title,publication_year,type,authorships,primary_location,biblio,cited_by_count",
         })
-        with urllib.request.urlopen(f"{API}?{qs}", timeout=60) as r:
-            page = json.load(r)
         works += page["results"]
         cursor = page["meta"].get("next_cursor") if page["results"] else None
     return works
