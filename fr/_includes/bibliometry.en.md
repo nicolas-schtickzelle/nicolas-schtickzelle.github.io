@@ -19,7 +19,7 @@ peer-reviewed book chapters
 
 ::: figure-box
 ::: n
-7149
+7127
 :::
 ::: lab
 citations, i.e. 71 per publication on average
@@ -38,5 +38,5 @@ h-index
 :::
 
 ::: biblio-source
-Source: [OpenAlex](https://openalex.org/authors/A5010883702), computed on the publications listed on this site. Updated November 2026.
+Source: [OpenAlex](https://openalex.org/authors/A5010883702), computed on the publications listed on this site. Updated December 2026.
 :::

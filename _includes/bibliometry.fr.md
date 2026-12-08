@@ -19,7 +19,7 @@ chapitres de livres à comité de lecture
 
 ::: figure-box
 ::: n
-7149
+7127
 :::
 ::: lab
 citations, soit 71 par publication en moyenne
@@ -38,5 +38,5 @@ h-index
 :::
 
 ::: biblio-source
-Source : [OpenAlex](https://openalex.org/authors/A5010883702), calculé sur les publications listées sur ce site. Mise à jour : novembre 2026.
+Source : [OpenAlex](https://openalex.org/authors/A5010883702), calculé sur les publications listées sur ce site. Mise à jour : décembre 2026.
 :::

@@ -12,5 +12,5 @@
 </ol>
 
 ::: home-biblio
-93 articles · 7 chapitres de livres · 7 149 citations · h-index 43
+93 articles · 7 chapitres de livres · 7 127 citations · h-index 43
 :::

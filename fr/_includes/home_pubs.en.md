@@ -12,5 +12,5 @@
 </ol>
 
 ::: home-biblio
-93 journal articles · 7 book chapters · 7,149 citations · h-index 43
+93 journal articles · 7 book chapters · 7,127 citations · h-index 43
 :::
